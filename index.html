@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Data Science & ML Course | Think Champ Pvt Ltd</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-color: #0056b3; /* Professional Blue */
+            --accent-color: #00d4ff; /* Teal/Cyan Accent */
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- Utility Classes --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center { text-align: center; }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+        }
+
+        /* --- Header / Nav --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+        }
+
+        .nav-links a:hover { color: var(--accent-color); }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #004494;
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1e293b 100%);
+            color: var(--white);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span { color: var(--accent-color); }
+
+        .badges {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .price-card {
+            background: var(--white);
+            color: var(--text-dark);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            border-top: 5px solid var(--accent-color);
+        }
+
+        .price-card .old-price {
+            text-decoration: line-through;
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .price-card .new-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .rating {
+            color: #f59e0b;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* --- Highlights / Key Features --- */
+        .highlights {
+            background: var(--light-bg);
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .highlight-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--accent-color);
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* --- Syllabus Accordion --- */
+        .syllabus {
+            background: var(--white);
+        }
+
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .accordion-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .accordion-header {
+            background: var(--white);
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+            user-select: none;
+        }
+
+        .accordion-header:hover {
+            background: #f1f5f9;
+        }
+
+        .accordion-header.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .accordion-header.active span i {
+            color: var(--white);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 25px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .accordion-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Syllabus internal grid */
+        .syllabus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .syllabus-col h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .topic-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .topic-list li::before {
+            content: "\f058"; /* FontAwesome Check Circle */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-size: 0.8rem;
+            top: 4px;
+        }
+
+        .topic-tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .project-box {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .project-box h5 {
+            color: #b45309;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- Additional Support Section (New) --- */
+        .additions {
+            background: var(--light-bg);
+        }
+        
+        .addition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+        }
+
+        .addition-item {
+            background: var(--white);
+            padding: 20px 10px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+
+        .addition-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .addition-item i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        /* --- Projects Section --- */
+        .projects {
+            background: var(--white);
+        }
+        
+        .project-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .project-card h4 { margin-bottom: 5px; color: var(--text-dark); }
+        .project-card p { font-size: 0.9rem; color: var(--text-light); }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark-bg);
+            color: #94a3b8;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p { margin-bottom: 10px; }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .badges { justify-content: center; }
+            .nav-links { display: none; } /* Simplified for mobile */
+            .logo { flex-grow: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fa-solid fa-brain"></i> Think Champ Pvt Ltd
+                </div>
+                <div class="nav-links">
+                    <a href="#highlights">Highlights</a>
+                    <a href="#syllabus">Syllabus</a>
+                    <a href="#support">Support</a>
+                    <a href="#pricing" class="btn-primary">Enroll Now</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Python Data Science <br><span>& Machine Learning</span></h1>
+                    <p style="font-size: 1.2rem; margin-bottom: 20px; color: #cbd5e1;">Master Data Analysis, ML Algorithms, and Web Deployment. From core Python to building predictive models in 4 to 4.5 months.</p>
+                    
+                    <div class="badges">
+                        <span class="badge"><i class="fa-solid fa-video"></i> Daily 1 Hour Live</span>
+                        <span class="badge"><i class="fa-solid fa-clock"></i> 4 - 4.5 Months</span>
+                        <span class="badge"><i class="fa-solid fa-certificate"></i> Industry Certified</span>
+                    </div>
+
+                    <div style="margin-top: 30px; display: flex; gap: 20px; align-items: center; justify-content: center; md:justify-content: flex-start;">
+                        <a href="#pricing" class="btn-primary" style="padding: 15px 35px; font-size: 1.1rem;">Join Course @ ₹5200</a>
+                    </div>
+                </div>
+
+                <div class="price-card" id="pricing">
+                    <span class="rating"><i class="fa-solid fa-star"></i> 4.8/5 Rating</span>
+                    <h3>Course Price</h3>
+                    <div class="old-price">₹12,000</div>
+                    <div class="new-price">₹5200</div>
+                    <p style="margin-bottom: 20px; color: #64748b;">Special Launch Offer</p>
+                    <button class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Enroll Now</button>
+                    <p style="margin-top: 15px; font-size: 0.8rem;"><i class="fa-solid fa-check-circle" style="color: var(--success);"></i> 5 Projects Included</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Highlights -->
+    <section id="highlights" class="section-padding highlights">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Why Choose This Course?</h2>
+                <p class="section-subtitle">A structured path to becoming a Data Scientist and ML Engineer.</p>
+            </div>
+
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <i class="fa-solid fa-chart-line highlight-icon"></i>
+                    <h3>Comprehensive ML Curriculum</h3>
+                    <p>Covers Supervised, Unsupervised learning, and deployment using Flask, moving beyond basic theory.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fa-solid fa-laptop-code highlight-icon"></i>
+                    <h3>Hands-on Projects</h3>
+                    <p>Build real-world applications like Spam Detection, House Price Prediction, and Student Management Systems.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fa-solid fa-users-gear highlight-icon"></i>
+                    <h3>Full Stack Integration</h3>
+                    <p>Learn HTML, CSS, SQLite, and Flask to deploy your Machine Learning models on the web.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fa-solid fa-clock highlight-icon"></i>
+                    <h3>Daily Discipline</h3>
+                    <p>Daily 1-hour live sessions ensure consistent progress and doubt clearance over 4.5 months.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Syllabus -->
+    <section id="syllabus" class="section-padding syllabus">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Course Curriculum</h2>
+                <p class="section-subtitle">A detailed week-by-week breakdown of what you will learn.</p>
+            </div>
+
+            <div class="accordion">
+
+                <!-- Module 1: Python Core -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fa-brands fa-python"></i> 1️⃣ Python Core (Weeks 1–2)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="syllabus-grid">
+                            <div class="syllabus-col">
+                                <span class="topic-tag">Fundamentals</span>
+                                <ul class="topic-list">
+                                    <li>Introduction to Python & Installation</li>
+                                    <li>Syntax & Indentation rules</li>
+                                    <li>Variables & Data types (int, float, string, boolean)</li>
+                                    <li>Operators (arithmetic, logical, relational)</li>
+                                </ul>
+                                
+                                <span class="topic-tag">Control Flow</span>
+                                <ul class="topic-list">
+                                    <li>Control statements (if, elif, else)</li>
+                                    <li>Loops (for, while) & Keywords (break, continue, pass)</li>
+                                </ul>
+                            </div>
+
+                            <div class="syllabus-col">
+                                <span class="topic-tag">Data Structures & Functions</span>
+                                <ul class="topic-list">
+                                    <li>Lists, Tuples, Sets, Dictionaries</li>
+                                    <li>User-defined functions</li>
+                                    <li>Arguments & return values</li>
+                                    <li>String handling & methods</li>
+                                </ul>
+
+                                <span class="topic-tag">Advanced Core</span>
+                                <ul class="topic-list">
+                                    <li>Exception handling (try, except, finally)</li>
+                                    <li>File handling (read, write, append)</li>
+                                </ul>
+                            </div>
+
+                            <div class="syllabus-col">
+                                <div class="project-box">
+                                    <h5><i class="fa-solid fa-code"></i> Mini Practice</h5>
+                                    <p><strong>Student Record System</strong><br>Console-based application to manage student data using core Python concepts.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2: Python Libraries -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fa-solid fa-cubes"></i> 2️⃣ Python Libraries (Weeks 3–4)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="syllabus-grid">
+                            <div class="syllabus-col">
+                                <h4>NumPy & Pandas</h4>
+                                <ul class="topic-list">
+                                    <li>NumPy: Arrays, indexing, slicing, math ops</li>
+                                    <li>Pandas: Series & DataFrame structures</li>
+                                    <li>Data loading (CSV) & Handling missing values</li>
+                                    <li>Filtering, sorting data</li>
+                                </ul>
+                            </div>
+                            <div class="syllabus-col">
+                                <h4>Visualization & Intro to ML</h4>
+                                <ul class="topic-list">
+                                    <li>Matplotlib: Line plots, bar charts, histograms</li>
+                                    <li>Seaborn: Statistical visualizations</li>
+                                    <li>Introduction to Scikit-Learn</li>
+                                </ul>
+                                <div class="project-box">
+                                    <h5><i class="fa-solid fa-chart-pie"></i> Mini Project</h5>
+                                    <p><strong>Data Analysis & Visualization</strong><br>Perform analysis on a real-world dataset and generate visual reports.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3: HTML -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fa-brands fa-html5"></i> 3️⃣ HTML (Week 5)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="syllabus-grid">
+                            <div class="syllabus-col">
+                                <h4>Structure & Elements</h4>
+                                <ul class="topic-list">
+                                    <li>HTML structure, Headings, Paragraphs</li>
+                                    <li>Lists (ordered, unordered) & Tables</li>
+                                    <li>Semantic HTML tags</li>
+                                    <li>Block vs Inline elements</li>
+                                    <li>Jumping (Anchor links/Navigation)</li>
+                                </ul>
+                            </div>
+                            <div class="syllabus-col">
+                                <h4>Media & Forms</h4>
+                                <ul class="topic-list">
+                                    <li>Images, Buttons, Links</li>
+                                    <li>Forms & Input types</li>
+                                    <li>Positioning basics (Relative, Absolute)</li>
+                                </ul>
+                                <div class="project-box">
+                                    <h5><i class="fa-solid fa-images"></i> Practice</h5>
+                                    <p><strong>Image Gallery</strong><br>Building a structured image gallery using HTML.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4: CSS -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fa-brands fa-css3-alt"></i> 4️⃣ CSS (Week 6)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="syllabus-grid">
+                            <div class="syllabus-col">
+                                <h4>Styling & Layout</h4>
+                                <ul class="topic-list">
+                                    <li>Syntax, Selectors, Properties</li>
+                                    <li>Colors, Fonts, Backgrounds</li>
+                                    <li>Padding, Margin, Border, Text styling</li>
+                                    <li>Combinators & Positions</li>
+                                </ul>
+                            </div>
+                            <div class="syllabus-col">
+                                <h4>Modern CSS</h4>
+                                <ul class="topic-list">
+                                    <li>Transition effects</li>
+                                    <li>Flexbox layout model</li>
+                                    <li>Simple responsive design</li>
+                                    <li>Hover effects</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 5: SQLite Database -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fa-solid fa-database"></i> 5️⃣ SQLite Database (Week 7)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="syllabus-grid">
+                            <div class="syllabus-col">
+                                <h4>Database Basics</h4>
+                                <ul class="topic-list">
+                                    <li>Introduction to Databases</li>
+                                    <li>SQLite basics & Creating tables</li>
+                                    <li>Primary keys & Data types</li>
+                                </ul>
+                            </div>
+                            <div class="syllabus-col">
+                                <h4>Querying & CRUD</h4>
+                                <ul class="topic-list">
+                                    <li>Insert, Update, Delete operations</li>
+                                    <li>Select queries & Where conditions</li>
+                                    <li>Connecting SQLite with Python</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 6: Flask Framework -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fa-solid fa-flask"></i> 6️⃣ Flask Framework (Week 8)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="syllabus-grid">
+                            <div class="syllabus-col">
+                                <h4>Core Flask</h4>
+                                <ul class="topic-list">
+                                    <li>Flask intro & Project structure</li>
+                                    <li>Routing & Templates (Jinja2)</li>
+                                    <li>Static files handling</li>
+                                </ul>
+                            </div>
+                            <div class="syllabus-col">
+                                <h4>Dynamic Web App</h4>
+                                <ul class="topic-list">
+                                    <li>Forms handling & Flash messages</li>
+                                    <li>Login & Logout basics</li>
+                                    <li>CRUD operations with SQLite</li>
+                                </ul>
+                                <div class="project-box">
+                                    <h5><i class="fa-solid fa-rocket"></i> Project 1 (Full Stack)</h5>
+                                    <p><strong>Student Management System</strong><br>A complete web app using Flask and SQLite to manage student records.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 7: ML Basics -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fa-solid fa-brain"></i> 7️⃣ Machine Learning Basics (Week 9)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="syllabus-grid">
+                            <div class="syllabus-col">
+                                <h4>Introduction</h4>
+                                <ul class="topic-list">
+                                    <li>What is Machine Learning?</li>
+                                    <li>Types of ML: Supervised vs Unsupervised</li>
+                                </ul>
+                            </div>
+                            <div class="syllabus-col">
+                                <h4>Workflow</h4>
+                                <ul class="topic-list">
+                                    <li>Dataset understanding</li>
+                                    <li>Train-test split methodology</li>
+                                    <li>Preparing data for modeling</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 8: Supervised Learning -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fa-solid fa-chart-bar"></i> 8️⃣ Supervised Learning (Weeks 10–11)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="syllabus-grid">
+                            <div class="syllabus-col">
+                                <h4>Algorithms</h4>
+                                <ul class="topic-list">
+                                    <li>Linear Regression & Multiple Linear Regression</li>
+                                    <li>Logistic Regression</li>
+                                    <li>K-Nearest Neighbors (KNN)</li>
+                                    <li>Decision Tree & Random Forest</li>
+                                </ul>
+                            </div>
+                            <div class="syllabus-col">
+                                <h4>Evaluation & Projects</h4>
+                                <ul class="topic-list">
+                                    <li>Model evaluation metrics (Accuracy, Confusion Matrix)</li>
+                                </ul>
+                                <div class="project-box">
+                                    <h5><i class="fa-solid fa-home"></i> ML Project 2</h5>
+                                    <p><strong>House Price Prediction</strong><br>Regression model to predict housing prices.</p>
+                                </div>
+                                <div class="project-box">
+                                    <h5><i class="fa-solid fa-user-graduate"></i> ML Project 3</h5>
+                                    <p><strong>Student Performance Prediction</strong><br>Classifying student results based on parameters.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 9: Unsupervised Learning -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fa-solid fa-network-wired"></i> 9️⃣ Unsupervised Learning (Week 12)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="syllabus-grid">
+                            <div class="syllabus-col">
+                                <h4>Clustering</h4>
+                                <ul class="topic-list">
+                                    <li>Clustering concepts & Use cases</li>
+                                    <li>K-Means clustering</li>
+                                    <li>Hierarchical clustering</li>
+                                    <li>Dimensionality reduction (basics)</li>
+                                </ul>
+                            </div>
+                            <div class="syllabus-col">
+                                <div class="project-box">
+                                    <h5><i class="fa-solid fa-users"></i> ML Project 4</h5>
+                                    <p><strong>Customer Segmentation System</strong><br>Grouping customers based on purchasing behavior.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 10: Advanced ML -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fa-solid fa-cogs"></i> 🔟 Advanced ML Concepts (Week 13)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="syllabus-grid">
+                            <div class="syllabus-col">
+                                <h4>Optimization</h4>
+                                <ul class="topic-list">
+                                    <li>Feature scaling & Feature selection</li>
+                                    <li>Overfitting & Underfitting</li>
+                                    <li>Cross validation techniques</li>
+                                    <li>Hyperparameter tuning</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 11: Deployment -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fa-solid fa-cloud-upload-alt"></i> 1️⃣1️⃣ ML Model Deployment (Week 14)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="syllabus-grid">
+                            <div class="syllabus-col">
+                                <h4>Integration</h4>
+                                <ul class="topic-list">
+                                    <li>Saving ML models (Pickle)</li>
+                                    <li>Loading model in Flask</li>
+                                    <li>Creating prediction APIs</li>
+                                    <li>Connecting ML with frontend</li>
+                                </ul>
+                            </div>
+                            <div class="syllabus-col">
+                                <div class="project-box" style="background: #ecfdf5; border-color: #6ee7b7;">
+                                    <h5 style="color: #047857;"><i class="fa-solid fa-trophy"></i> Major Project</h5>
+                                    <p><strong>Spam Email Detection Web App</strong><br>A fully functional web application that takes email text input and predicts if it is spam using a deployed ML model.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Training & Career Support (NEW SECTION) -->
+    <section id="support" class="section-padding additions">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Additional Training & Career Support</h2>
+                <p class="section-subtitle">We go beyond just coding. We prepare you for the corporate world.</p>
+            </div>
+
+            <div class="addition-grid">
+                <div class="addition-item">
+                    <i class="fa-brands fa-google"></i>
+                    <span>SEO</span>
+                </div>
+                <div class="addition-item">
+                    <i class="fa-solid fa-server"></i>
+                    <span>Web Hosting</span>
+                </div>
+                <div class="addition-item">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Deployment</span>
+                </div>
+                <div class="addition-item">
+                    <i class="fa-brands fa-git-alt"></i>
+                    <span>Git & GitHub</span>
+                </div>
+                <div class="addition-item">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Live Chat</span>
+                </div>
+                <div class="addition-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Google Console</span>
+                </div>
+                <div class="addition-item">
+                    <i class="fa-solid fa-users"></i>
+                    <span>HR Training</span>
+                </div>
+                <div class="addition-item">
+                    <i class="fa-solid fa-handshake"></i>
+                    <span>TR (Soft Skills)</span>
+                </div>
+                <div class="addition-item">
+                    <i class="fa-solid fa-file-pen"></i>
+                    <span>Resume Building</span>
+                </div>
+                <div class="addition-item">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <span>LinkedIn Optimization</span>
+                </div>
+                <div class="addition-item">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Placement Assistance</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Showcase Summary -->
+    <section id="projects" class="section-padding projects">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Hands-on Portfolio Projects</h2>
+                <p class="section-subtitle">Graduate with a portfolio of 5+ real-world projects.</p>
+            </div>
+
+            <div class="project-card-grid">
+                <div class="project-card">
+                    <h4>Student Record System</h4>
+                    <p>Console-based Python application managing data structures.</p>
+                </div>
+                <div class="project-card">
+                    <h4>Data Analysis Dashboard</h4>
+                    <p>Visual insights using Pandas, NumPy, and Matplotlib.</p>
+                </div>
+                <div class="project-card">
+                    <h4>Student Management System</h4>
+                    <p>Full Stack Web App with Flask and SQLite.</p>
+                </div>
+                <div class="project-card">
+                    <h4>House Price Predictor</h4>
+                    <p>Regression model implementation.</p>
+                </div>
+                <div class="project-card">
+                    <h4>Customer Segmentation</h4>
+                    <p>K-Means Clustering application.</p>
+                </div>
+                <div class="project-card">
+                    <h4>Spam Detection Web App</h4>
+                    <p>End-to-end ML Deployment on the Web.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-brain"></i> Think Champ Pvt Ltd
+                    </div>
+                    <p>Empowering students with cutting-edge skills in Data Science, Machine Learning, and Full Stack Development.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Course Details</h4>
+                    <p><i class="fa-solid fa-clock"></i> Duration: 4 - 4.5 Months</p>
+                    <p><i class="fa-solid fa-video"></i> Daily 1 Hr Live Class</p>
+                    <p><i class="fa-solid fa-tag"></i> Price: ₹5200</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <p><i class="fa-solid fa-envelope"></i> thinkchamp24@gmail.com</p>
+                    <p><i class="fa-solid fa-phone"></i> +91 8341296387</p>
+                    <div style="margin-top: 15px;">
+                        <i class="fa-brands fa-facebook fa-lg" style="margin-right: 10px; cursor: pointer;"></i>
+                        <i class="fa-brands fa-instagram fa-lg" style="margin-right: 10px; cursor: pointer;"></i>
+                        <i class="fa-brands fa-linkedin fa-lg" style="margin-right: 10px; cursor: pointer;"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Think Champ Pvt Ltd. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        function toggleAccordion(header) {
+            // Toggle active class on header
+            header.classList.toggle('active');
+
+            // Toggle active class on content
+            const content = header.nextElementSibling;
+            content.classList.toggle('active');
+
+            // Rotate icon
+            const icon = header.querySelector('.fa-chevron-down');
+            if (icon) {
+                icon.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+
+            // Optional: Close other open sections for a cleaner look (Accordion style)
+            const allHeaders = document.querySelectorAll('.accordion-header');
+            
+            allHeaders.forEach(otherHeader => {
+                if (otherHeader !== header && otherHeader.classList.contains('active')) {
+                    otherHeader.classList.remove('active');
+                    otherHeader.nextElementSibling.classList.remove('active');
+                    const otherIcon = otherHeader.querySelector('.fa-chevron-down');
+                    if(otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
